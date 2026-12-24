@@ -848,6 +848,10 @@ ohos_source_set("crypto_source") {
     subsystem_name = "thirdparty"
     part_name = "openssl"
   }
+  # Backward-edge return address protection.
+  if (current_cpu == "arm64") {
+    branch_protector_ret = "pac_ret"
+  }
 
   # 升级修改适配检查点20 libcrypto 原目录源码列表
   sources = [
@@ -1755,6 +1759,9 @@ config("openssl_link_config") {
 }
 
 ohos_shared_library("libcrypto_shared") {
+  if (current_cpu == "arm64") {
+    branch_protector_ret = "pac_ret"
+  }
   sources = []
   configs = []
   deps = [
@@ -1844,6 +1851,10 @@ ohos_source_set("ssl_source") {
     subsystem_name = "thirdparty"
     part_name = "openssl"
   }
+  # Backward-edge return address protection.
+  if (current_cpu == "arm64") {
+    branch_protector_ret = "pac_ret"
+  }
 
   # 升级修改适配检查点27 libssl 源码列表
   sources = [
@@ -1910,6 +1921,9 @@ ohos_static_library("libssl_static") {
 }
 
 ohos_shared_library("libssl_shared") {
+  if (current_cpu == "arm64") {
+    branch_protector_ret = "pac_ret"
+  }
   deps = [
     ":libcrypto_shared",
     ":openssl.cnf",
@@ -1969,6 +1983,9 @@ config("openssl_app_config") {
 }
 
 ohos_static_library("libapps") {
+  if (current_cpu == "arm64") {
+    branch_protector_ret = "pac_ret"
+  }
   # 升级修改适配检查点28 libapps 源码列表
   sources = [
     "apps/lib/app_libctx.c",
@@ -2004,6 +2021,9 @@ ohos_static_library("libapps") {
 }
 
 ohos_executable("openssl") {
+  if (current_cpu == "arm64") {
+    branch_protector_ret = "pac_ret"
+  }
   # 升级修改适配检查点29 apps/openssl 源码列表
   sources = [
     "${build_all_generated_path}/apps/progs.c",
